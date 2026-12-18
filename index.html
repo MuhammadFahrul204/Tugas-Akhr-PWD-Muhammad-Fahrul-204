@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fahrul Topup - Top Up Game Murah & Cepat</title>
+  <link rel="icon" href="logo-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="topup.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#beranda" class="logo"><img src="logo.svg" alt="Fahrul Topup" class="logo-img"></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Buka menu">&#9776;</button>
+      <nav class="nav-menu" id="navMenu">
+        <a href="#beranda">Beranda</a>
+        <a href="#game">Pilih Game</a>
+        <a href="#cek">Cek Pesanan</a>
+        <a href="#faq">FAQ</a>
+        <a href="#tentang-proyek">Proyek</a>
+        <a href="#kontak">Kontak</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero hero-center" id="beranda">
+    <div class="container">
+      <p class="badge"><span class="dot"></span>Proses otomatis 24 jam</p>
+      <h1>Top Up Game <span class="grad">Murah, Cepat, Aman</span></h1>
+      <p class="hero-sub">Pilih game, masukkan ID, bayar, selesai. Tanpa ribet, tanpa perlu login.</p>
+
+      <div class="hero-btns">
+        <a href="#game" class="btn">Mulai Top Up</a>
+        <a href="#cek" class="btn btn-outline">Cek Pesanan</a>
+      </div>
+
+      <div class="stage">
+        <div class="stage-glow"></div>
+        <img src="logoff.png" alt="Free Fire" class="gm g1">
+        <img src="logoml.jpg" alt="Mobile Legends" class="gm g2">
+        <img src="PUBG.png" alt="PUBG Mobile" class="gm g3">
+        <img src="COC.jpg" alt="Clash of Clans" class="gm g4">
+      </div>
+
+      <div class="stats">
+        <div><strong>10rb+</strong><span>Transaksi</span></div>
+        <div><strong>5 menit</strong><span>Rata-rata proses</span></div>
+        <div><strong>24/7</strong><span>Layanan</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="promo">
+    <div class="container">
+      <div class="slides">
+        <div class="slide s1">
+          <h3>Diskon 10% Semua Game</h3>
+          <p>Pakai kode FAHRUL10 saat checkout.</p>
+        </div>
+        <div class="slide s2">
+          <h3>Proses Kilat 24 Jam</h3>
+          <p>Bayar sekarang, diamond masuk dalam hitungan menit.</p>
+        </div>
+        <div class="slide s3">
+          <h3>Aman &amp; Tanpa Password</h3>
+          <p>Cukup masukkan User ID, tanpa login akun game.</p>
+        </div>
+      </div>
+      <div class="dots" id="dots"></div>
+    </div>
+  </section>
+
+  <section class="section" id="game">
+    <div class="container">
+      <h2 class="section-title">Pilih Game</h2>
+      <div class="game-grid" id="gameGrid"></div>
+    </div>
+  </section>
+
+  <section class="section topup" id="topupSection" hidden>
+    <div class="container topup-layout">
+
+      <div class="topup-form">
+        <h2 class="topup-title" id="selectedGameTitle"></h2>
+
+        <div class="card">
+          <h3><span class="step">1</span> Masukkan ID Akun</h3>
+          <div class="row">
+            <input type="text" id="userId" placeholder="User ID" inputmode="numeric" maxlength="20">
+            <input type="text" id="zoneId" placeholder="Server / Zone ID" inputmode="numeric" maxlength="8">
+          </div>
+          <p class="hint">Pastikan ID benar. Kesalahan ID bukan tanggung jawab kami.</p>
+        </div>
+
+        <div class="card">
+          <h3><span class="step">2</span> Pilih Nominal</h3>
+          <div class="package-grid" id="packageGrid"></div>
+        </div>
+
+        <div class="card">
+          <h3><span class="step">3</span> Pilih Pembayaran</h3>
+          <div class="payment-grid" id="paymentGrid"></div>
+        </div>
+
+        <div class="card">
+          <h3><span class="step">4</span> Kode Promo &amp; Kontak</h3>
+          <div class="row">
+            <input type="text" id="promoInput" placeholder="Kode promo (opsional)">
+            <button class="btn btn-small" id="promoBtn" type="button">Pakai</button>
+          </div>
+          <p class="hint" id="promoMsg">Coba kode: FAHRUL10</p>
+          <input type="tel" id="waInput" placeholder="No. WhatsApp (contoh 0812xxxxxxx)" inputmode="tel">
+        </div>
+      </div>
+
+      <aside class="summary card">
+        <h3>Ringkasan Pesanan</h3>
+        <ul class="sum-list">
+          <li><span>Game</span><b id="sumGame">-</b></li>
+          <li><span>Akun</span><b id="sumAkun">-</b></li>
+          <li><span>Nominal</span><b id="sumPaket">-</b></li>
+          <li><span>Pembayaran</span><b id="sumMetode">-</b></li>
+          <li><span>Harga</span><b id="sumHarga">Rp 0</b></li>
+          <li><span>Diskon</span><b id="sumDiskon" class="green">- Rp 0</b></li>
+          <li><span>Biaya admin</span><b id="sumAdmin">Rp 0</b></li>
+        </ul>
+        <div class="sum-total"><span>Total bayar</span><strong id="sumTotal">Rp 0</strong></div>
+        <button class="btn btn-full" id="buyBtn" type="button">Beli Sekarang</button>
+        <p class="error" id="formError"></p>
+      </aside>
+
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="container">
+      <h2 class="section-title">Kenapa Fahrul Topup?</h2>
+      <div class="feature-grid">
+        <div class="feature"><span>⚡</span><h4>Super Cepat</h4><p>Pesanan diproses otomatis dalam hitungan menit.</p></div>
+        <div class="feature"><span>💸</span><h4>Harga Murah</h4><p>Harga bersaing dengan promo rutin.</p></div>
+        <div class="feature"><span>🔒</span><h4>Aman</h4><p>Tidak perlu password akun game kamu.</p></div>
+        <div class="feature"><span>🎧</span><h4>Bantuan 24 Jam</h4><p>Admin siap membantu lewat WhatsApp.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">Kata Mereka</h2>
+      <div class="testi-grid">
+        <div class="testi">
+          <div class="stars">★★★★★</div>
+          <p>"Prosesnya cepat banget, diamond langsung masuk."</p>
+          <b>Rizky</b>
+          <small>Pemain Mobile Legends</small>
+        </div>
+        <div class="testi">
+          <div class="stars">★★★★★</div>
+          <p>"Harganya murah dan caranya gampang dipahami."</p>
+          <b>Dina</b>
+          <small>Pemain Free Fire</small>
+        </div>
+        <div class="testi">
+          <div class="stars">★★★★☆</div>
+          <p>"Adminnya ramah, pertanyaan langsung dijawab."</p>
+          <b>Bayu</b>
+          <small>Pemain PUBG Mobile</small>
+        </div>
+      </div>
+      <p class="note">*Testimoni contoh untuk keperluan simulasi.</p>
+    </div>
+  </section>
+
+  <section class="section" id="cek">
+    <div class="container narrow">
+      <h2 class="section-title">Cek Pesanan</h2>
+      <div class="row">
+        <input type="text" id="cekInput" placeholder="Masukkan kode pesanan (contoh FT-AB12CD)">
+        <button class="btn btn-small" id="cekBtn" type="button">Cari</button>
+      </div>
+      <div class="order-list" id="orderList"></div>
+    </div>
+  </section>
+
+  <section class="section alt" id="faq">
+    <div class="container narrow">
+      <h2 class="section-title">Pertanyaan Umum</h2>
+      <details><summary>Berapa lama proses top up?</summary><p>Biasanya 1-5 menit setelah pembayaran dikonfirmasi.</p></details>
+      <details><summary>Apakah perlu memberikan password akun?</summary><p>Tidak. Kami hanya membutuhkan User ID (dan Server ID bila ada).</p></details>
+      <details><summary>Bagaimana jika salah memasukkan ID?</summary><p>Top up yang sudah berhasil masuk ke ID yang diisi tidak bisa dibatalkan, jadi cek lagi sebelum membayar.</p></details>
+      <details><summary>Metode pembayaran apa saja yang tersedia?</summary><p>QRIS, e-wallet (DANA, OVO, GoPay), dan transfer bank.</p></details>
+    </div>
+  </section>
+
+  <section class="section proyek" id="tentang-proyek">
+    <div class="container">
+      <h2 class="section-title">Tentang Proyek</h2>
+
+      <p class="proyek-intro">
+        Fahrul Topup adalah website simulasi toko top up game yang dibuat untuk tugas akhir.
+        Tujuannya mempelajari cara membangun toko online dari awal: mulai dari tampilan,
+        pemilihan produk, perhitungan harga, sampai pembuatan invoice, tanpa framework.
+      </p>
+
+      <h3 class="sub-title">Teknologi yang Digunakan</h3>
+      <div class="tech-grid">
+        <div class="tech">
+          <span class="tech-ic">📄</span>
+          <h4>HTML5</h4>
+          <p>Menyusun struktur halaman: navbar, form, kartu, dan modal invoice.</p>
+        </div>
+        <div class="tech">
+          <span class="tech-ic">🎨</span>
+          <h4>CSS3</h4>
+          <p>Mengatur tampilan: Grid, Flexbox, variabel warna, animasi, dan layout responsif.</p>
+        </div>
+        <div class="tech">
+          <span class="tech-ic">⚙️</span>
+          <h4>JavaScript</h4>
+          <p>Mengatur logika: pilihan game, hitung total, validasi, promo, dan hitung mundur.</p>
+        </div>
+        <div class="tech">
+          <span class="tech-ic">💾</span>
+          <h4>localStorage</h4>
+          <p>Menyimpan riwayat pesanan di browser tanpa database.</p>
+        </div>
+      </div>
+
+      <h3 class="sub-title">Alur Kerja Sistem</h3>
+      <ol class="alur">
+        <li><b>Pilih Game</b><span>Pengguna memilih game dari daftar.</span></li>
+        <li><b>Isi ID Akun</b><span>User ID (dan Server ID) divalidasi.</span></li>
+        <li><b>Pilih Nominal</b><span>Harga dihitung otomatis.</span></li>
+        <li><b>Pilih Pembayaran</b><span>Biaya admin dan kode promo ditambahkan.</span></li>
+        <li><b>Invoice</b><span>Kode pesanan dibuat dengan batas waktu 15 menit.</span></li>
+        <li><b>Cek Pesanan</b><span>Status pesanan bisa dicari dengan kode.</span></li>
+      </ol>
+
+      <h3 class="sub-title">Fitur Utama</h3>
+      <ul class="fitur-list">
+        <li>Pilihan beberapa game dengan nominal dan harga masing-masing</li>
+        <li>Validasi User ID, Server ID, dan nomor WhatsApp</li>
+        <li>Kode promo dan perhitungan total otomatis</li>
+        <li>Invoice dengan hitung mundur pembayaran</li>
+        <li>Riwayat dan pencarian pesanan</li>
+        <li>Tampilan responsif untuk HP, tablet, dan laptop</li>
+      </ul>
+
+      <div class="proyek-grid">
+        <div class="info-box">
+          <h4>Batasan Sistem</h4>
+          <p>
+            Ini adalah simulasi. Belum ada server, payment gateway, maupun koneksi ke
+            penyedia top up. Data pesanan hanya tersimpan di browser masing-masing pengguna.
+          </p>
+        </div>
+        <div class="info-box">
+          <h4>Rencana Pengembangan</h4>
+          <p>
+            Menambahkan backend dan database, login admin, integrasi payment gateway
+            (misalnya Midtrans atau Xendit), serta koneksi ke supplier top up resmi.
+          </p>
+        </div>
+        <div class="info-box">
+          <h4>Pembuat</h4>
+          <p>
+            Nama :Muhammad Fahrul<br>
+            Npm : 202533500204 <br>
+            Kelas : R3E <br>
+            Mata kuliah: [Pemrograman Web Dasar]<br>
+            Dosen: [Muhammad Irfan Hidayat, M.Kom]
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="kontak">
+    <div class="container narrow center">
+      <h2 class="section-title">Butuh Bantuan?</h2>
+      <p class="muted">Hubungi admin kami kapan saja.</p>
+      <a class="btn" id="waLink" href="#" target="_blank" rel="noopener">Chat WhatsApp</a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>&copy; 2026 Fahrul Topup. Website simulasi Untuk Tugas akhir.</p>
+  </footer>
+
+  <div class="modal-bg" id="modalBg" hidden>
+    <div class="modal">
+      <button class="close-btn" id="closeModal" aria-label="Tutup">&times;</button>
+      <h3>Invoice Pesanan</h3>
+      <p class="order-code">Kode: <b id="invCode"></b></p>
+      <ul class="sum-list" id="invList"></ul>
+      <div class="pay-box">
+        <p id="invPayLabel"></p>
+        <div class="pay-number" id="invPayNumber"></div>
+        <p class="timer">Bayar sebelum <b id="invTimer">15:00</b></p>
+      </div>
+      <button class="btn btn-full" id="paidBtn" type="button">Saya Sudah Bayar (Simulasi)</button>
+      <p class="hint center" id="invStatus"></p>
+    </div>
+  </div>
+
+  <a id="waFloat" class="wa-float" href="#" target="_blank" rel="noopener" aria-label="Chat WhatsApp">
+    <svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true">
+      <path fill="#fff" d="M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/>
+      <circle cx="8" cy="10.5" r="1.4" fill="#22c55e"/>
+      <circle cx="12" cy="10.5" r="1.4" fill="#22c55e"/>
+      <circle cx="16" cy="10.5" r="1.4" fill="#22c55e"/>
+    </svg>
+  </a>
+
+  <script src="topup.js"></script>
+</body>
+</html>
